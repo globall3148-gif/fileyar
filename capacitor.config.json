@@ -1,0 +1,6 @@
+{
+  "appId": "ir.pardis.fileyar",
+  "appName": "فایل‌یار پردیس",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "cleartext": true }
+}
