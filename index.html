@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>فایل‌یار پردیس</title>
+<title>فایل‌یار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--tx:#1a2233;--mut:#6b7587;--ln:#e3e8f0;--pri:#1d5fd6;--pri-tx:#fff;--sale:#0b7a4b;--sale-bg:#dff5ea;--rent:#a45a00;--rent-bg:#fdecd2;--rahn:#6a3fc2;--rahn-bg:#ece4fb;--dng:#c62828}
@@ -78,14 +78,15 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 </head>
 <body>
 
-<div class="scr" id="splash"><div class="auth"><div class="logo">🏠</div><h1>فایل‌یار پردیس</h1><div>اشتراک فایل بین مشاوران املاک</div></div></div>
+<div class="scr" id="splash"><div class="auth"><div class="logo">🏠</div><h1>فایل‌یار</h1><div>اشتراک فایل بین مشاوران املاک</div></div></div>
 
 <div class="scr" id="home" hidden><div class="auth">
   <div class="logo">🏠</div>
-  <h1 style="text-align:center;font-size:26px">فایل‌یار پردیس</h1>
+  <h1 style="text-align:center;font-size:26px">فایل‌یار</h1>
   <div class="sub" style="text-align:center;margin-bottom:20px">لطفاً نوع ورود را انتخاب کنید</div>
   <button class="btn big" id="b-agent">👤 ورود مشاور</button>
-  <button class="btn big sec" id="b-owner">🏢 مالک هستم، می‌خواهم فایل ثبت کنم</button>
+  <button class="btn big sec" id="b-owner">🏢 مالک هستم</button>
+  <button class="btn big sec" id="b-buyer">🛒 خریدار هستم</button>
   <button class="lnk" id="b-admin">ورود مدیر</button>
   <div class="err" id="hmsg" style="text-align:center"></div>
 </div></div>
@@ -124,7 +125,9 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
   <div class="sub">فایل شما برای مدیر ارسال می‌شود و بعد از بررسی، مشاوران با شما تماس می‌گیرند.</div>
   <label>نام و نام خانوادگی</label><input id="o-name">
   <label>شماره تماس</label><input id="o-phone" inputmode="tel" class="ltr">
-  <label>عنوان ملک</label><input id="o-title" placeholder="مثلاً آپارتمان ۸۵ متری">
+  <label>نوع فایل</label><select id="o-kind"><option value="building">ملک (آپارتمان، خانه، مغازه…)</option><option value="land">زمین</option></select>
+  <div class="g2"><div><label>فاز</label><select id="o-phase"></select></div><div><label id="o-unit-l">نام مجتمع</label><input id="o-unit"></div></div>
+  <label>عنوان</label><input id="o-title" placeholder="مثلاً آپارتمان ۸۵ متری">
   <div class="g2">
     <div><label>نوع معامله</label><select id="o-type"><option value="sale">فروش</option><option value="rent">اجاره</option><option value="rahn">رهن</option></select></div>
     <div><label>قیمت (تومان)</label><input id="o-price" inputmode="numeric"></div>
@@ -137,16 +140,38 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
   <button class="btn big" id="o-save">ارسال فایل</button>
 </div></div>
 
+<div class="scr" id="buyer" hidden><div class="auth">
+  <button class="back" id="buyer-back">→ بازگشت</button>
+  <h2>خریدار هستم</h2><div class="sub">مشخصات و درخواست‌تان را بنویسید؛ مشاور مناسب با شما تماس می‌گیرد.</div>
+  <label>نام و نام خانوادگی</label><input id="y-name">
+  <label>شماره تماس</label><input id="y-phone" inputmode="tel" class="ltr">
+  <label>مقدار بودجه (تومان)</label><input id="y-budget" inputmode="numeric">
+  <label>در کدام فاز(ها) می‌خواهید خرید کنید؟ (چند انتخاب)</label><div class="chips" id="y-phases" style="flex-wrap:wrap"></div>
+  <label>دنبال چه چیزی هستید؟</label><select id="y-kind"><option value="any">ملک یا زمین (فرقی ندارد)</option><option value="building">ملک</option><option value="land">زمین</option></select>
+  <label>توضیحات</label><textarea id="y-note"></textarea>
+  <div class="err" id="ymsg"></div><button class="btn big" id="y-save">ارسال درخواست</button>
+</div></div>
+
+<div class="scr" id="lock" hidden><div class="auth" style="text-align:center">
+  <div class="logo">🔐</div><h2>قفل اپ</h2><div class="sub" id="lock-sub"></div>
+  <button class="btn big" id="lock-go">☝️ تأیید با اثر انگشت</button>
+  <div class="err" id="lock-msg"></div>
+  <button class="lnk" id="lock-out">خروج از حساب</button>
+</div></div>
+
 <div id="app" hidden><div class="wrap">
-  <header><div class="row"><div><h1>🏠 فایل‌یار پردیس</h1><div class="sub" id="who"></div></div><button class="chip" id="out">خروج</button></div></header>
-  <div class="tabs"><button class="tab on" id="a-mine">فایل‌های من</button><button class="tab" id="a-all">فایل‌های مشترک</button><button class="tab" id="a-vip">⭐ فایل‌های ویژه</button></div>
-  <div class="bar" id="bar"><input id="q" type="search" placeholder="جستجو…"><div class="chips" id="chips"></div></div>
+  <header><div class="row"><div><h1>🏠 فایل‌یار</h1><div class="sub" id="who"></div></div><div style="display:flex;gap:6px"><button class="chip" id="refbtn">🔄</button><button class="chip" id="lockbtn">🔒 قفل</button><button class="chip" id="out">خروج</button></div></div></header>
+  <div class="tabs"><button class="tab on" id="a-mine">فایل‌های من</button><button class="tab" id="a-all">فایل‌های مشترک</button><button class="tab" id="a-land">🏞 زمین‌ها</button><button class="tab" id="a-vip">⭐ فایل‌های ویژه</button></div>
+  <div id="netbar" hidden style="margin:8px 16px;padding:10px 12px;border-radius:12px;background:var(--rent-bg);color:var(--rent);font-size:13px;line-height:1.9"></div>
+  <div class="bar" id="bar"><input id="q" type="search" placeholder="جستجو…"><div class="chips" id="chips"></div><div class="chips" id="pchips"></div></div>
   <div class="list" id="list"></div>
   <button class="btn fab" id="add">＋ فایل جدید</button>
 </div></div>
 
 <div id="sheet"><div class="pane">
   <h2>ثبت فایل جدید</h2>
+  <label>نوع فایل</label><select id="f-kind"><option value="building">ملک</option><option value="land">زمین</option></select>
+  <div class="g2"><div><label>فاز</label><select id="f-phase"></select></div><div><label id="f-unit-l">نام مجتمع</label><input id="f-unit"></div></div>
   <label>عنوان فایل</label><input id="f-title" placeholder="مثلاً آپارتمان ۸۵ متری نوساز">
   <div class="g2">
     <div><label>نوع معامله</label><select id="f-type"><option value="sale">فروش</option><option value="rent">اجاره</option><option value="rahn">رهن</option></select></div>
@@ -161,8 +186,8 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 </div></div>
 
 <div id="admin" hidden><div class="wrap">
-  <header><div class="row"><div><h1>🛡 پنل مدیر</h1><div class="sub">همه چیز زیر نظر شماست</div></div><button class="chip" id="adm-out">خروج</button></div></header>
-  <div class="tabs"><button class="tab on" id="at-codes">کدها</button><button class="tab" id="at-agents">مشاوران</button><button class="tab" id="at-files">فایل‌ها</button><button class="tab" id="at-owners">مالکان</button><button class="tab" id="at-auct">ویژه</button></div>
+  <header><div class="row"><div><h1>🛡 پنل مدیر</h1><div class="sub">همه چیز زیر نظر شماست</div></div><div style="display:flex;gap:6px"><button class="chip" id="adm-lock">🔒 قفل</button><button class="chip" id="adm-out">خروج</button></div></div></header>
+  <div class="tabs"><button class="tab on" id="at-codes">کدها</button><button class="tab" id="at-agents">مشاوران</button><button class="tab" id="at-files">فایل‌ها</button><button class="tab" id="at-owners">مالکان</button><button class="tab" id="at-buyers">خریداران</button><button class="tab" id="at-auct">ویژه</button></div>
   <div class="box" id="codeform"><label>برچسب کد (اختیاری، مثلاً نام مشاور)</label><input id="c-label"><button class="btn big" id="c-new" style="margin-top:10px">ساخت کد ۶ رقمی جدید</button></div>
   <div class="box" id="a-body"></div>
 </div></div>
@@ -175,7 +200,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
     <div><label>مدت اختصاصی VIP (ساعت)</label><input id="as-vip" inputmode="decimal" value="2"></div>
     <div><label>باز شدن برای نقره‌ای (ساعت)</label><input id="as-silver" inputmode="decimal" value="2"></div>
   </div>
-  <div class="sub" style="margin-top:8px">بعد از ثبت، فایل از فهرست قبلی برداشته می‌شود. بعد از پایان مدت VIP، برای همه‌ی اعضایی که اجازه‌ی ویژه دارند باز می‌شود.</div>
+  <div class="sub" style="margin-top:8px">بعد از ثبت، فایل از فهرست قبلی برداشته می‌شود. شماره تماس (و شماره‌های داخل توضیحات) فقط برای مدیر می‌ماند و به هیچ مشاوری نشان داده نمی‌شود. بعد از پایان مدت VIP، برای همه‌ی اعضایی که اجازه‌ی ویژه دارند باز می‌شود.</div>
   <div class="err" id="as-msg"></div>
   <div class="acts"><button class="btn" id="as-save">ثبت</button><button class="btn sec" id="as-cancel">انصراف</button></div>
 </div></div>
@@ -187,10 +212,10 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 <script>
 const $=id=>document.getElementById(id);
 const TYPES={all:'همه',sale:'فروش',rent:'اجاره',rahn:'رهن'};
-const SCR=['splash','home','auth','alogin','owner','app','admin'];
+const SCR=['splash','home','auth','alogin','owner','buyer','lock','app','admin'];
 const fa=new Intl.NumberFormat('fa-IR');
 let pb,profile=null,items=[],flt='all',qs='',loaded=false,agentTab='mine',adminTab='codes',timer=null;
-let codesList=[],agentsList=[],ownerList=[],auctions=[],bids=[],myReqs=[],reqList=[],srvOff=0,asrc=null;
+let codesList=[],agentsList=[],ownerList=[],auctions=[],bids=[],myReqs=[],reqList=[],srvOff=0,asrc=null,buyersList=[],privMap={},pf=0,ySel=new Set(),lockCb=null;
 const splashDone=new Promise(r=>setTimeout(r,1800));
 const me=()=>pb.authStore.record?pb.authStore.record.id:null;
 const role=()=>pb.authStore.isValid&&pb.authStore.record?pb.authStore.record.collectionName:'';
@@ -209,7 +234,12 @@ function memberInfo(r){
   const e=pdate(r.expiresAt);
   return e>now()?{ok:true,text:'عضویت: '+fa.format(Math.ceil((e-now())/864e5))+' روز مانده'}:{ok:false,text:'عضویت منقضی'};
 }
-async function syncTime(){try{const r=await fetch(window.PB_URL+'/api/fileyar/time');const j=await r.json();srvOff=j.now-Date.now()}catch(e){}}
+async function syncTime(){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),3000);const r=await fetch(window.PB_URL+'/api/fileyar/time',{signal:c.signal});clearTimeout(t);const j=await r.json();srvOff=j.now-Date.now()}catch(e){}}
+const PHONE_RE=/(\+98|0|\u06F0)[\s\-]?[0-9\u06F0-\u06F9\u0660-\u0669]{2,3}[\s\-]?[0-9\u06F0-\u06F9\u0660-\u0669]{3,4}[\s\-]?[0-9\u06F0-\u06F9\u0660-\u0669]{4}/g;
+const hidePhones=t=>String(t||'').replace(PHONE_RE,'***');
+const PHASES=[1,2,3,4,5,6,7,8,9,10,11],BLOCK_PH=[5,8,11];
+const phLabel=p=>p?(p===99?'سایر':'فاز '+fa.format(p)):'';
+const unitLabel=(p,k)=>k==='land'?'شماره قطعه / موقعیت':(BLOCK_PH.includes(+p)?'کد بلوک':'نام مجتمع');
 function en(s){return String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,،\s]/g,'')}
 function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function show(id){SCR.forEach(k=>$(k).hidden=k!==id);window.scrollTo(0,0)}
@@ -237,28 +267,48 @@ function errMsg(e){
 /* ---------- polling ---------- */
 function stopPoll(){clearInterval(timer);timer=null}
 function startPoll(){stopPoll();tick();timer=setInterval(tick,10000)}
-function forceOut(msg){stopPoll();pb.authStore.clear();profile=null;items=[];loaded=false;show('home');$('hmsg').textContent=msg||''}
-async function tick(){
-  if(document.hidden)return;
+function forceOut(msg){netErr='';lastOk=0;if(!msg){try{localStorage.removeItem('fy_cred_'+(me()||''))}catch(e){}}stopPoll();pb.authStore.clear();profile=null;items=[];loaded=false;show('home');$('hmsg').textContent=msg||''}
+let netErr='',lastOk=0,tickBusy=0;
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({status:0}),ms||15000))]);
+function errInfo(e){
+  if(!e||e.status===0||e.status==null)return 'اتصال به سرور برقرار نیست';
+  const m=e.response&&e.response.message;return 'خطای سرور '+e.status+(m?' — '+m:'');
+}
+const cacheKey=()=>'fy_items_'+(me()||'');
+function saveCache(){try{localStorage.setItem(cacheKey(),JSON.stringify(items.slice(0,300)))}catch(e){}}
+function loadCache(){try{const j=localStorage.getItem(cacheKey());if(j){items=JSON.parse(j);return true}}catch(e){}return false}
+function netbar(){
+  const b=$('netbar');
+  if(!netErr){b.hidden=true;return}
+  b.textContent='⚠️ فایل‌ها به‌روز نشد ('+netErr+'). فایل‌های ذخیره‌شده نمایش داده می‌شود و خودکار دوباره تلاش می‌کنم. ';
+  const r=h('button','chip','تلاش دوباره');r.onclick=()=>tick(true);b.appendChild(r);b.hidden=false;
+}
+function safeRender(){const ae=document.activeElement;if(!(ae&&ae.tagName==='INPUT'&&$('list').contains(ae)))render()}
+async function tick(force){
+  if(document.hidden&&!force)return;
+  if(tickBusy&&Date.now()-tickBusy<20000)return;
+  tickBusy=Date.now();
   try{
     if(role()==='users'){
       await syncTime();
-      const a=await pb.collection('users').authRefresh();
+      let a;
+      try{a=await withTimeout(pb.collection('users').authRefresh(),12000)}
+      catch(e){if(e.status===401||e.status===403||e.status===404){forceOut('نشست شما تمام شد؛ دوباره وارد شو.');return}throw e}
       if(a.record.blocked){forceOut('دسترسی شما توسط مدیر مسدود شده است.');return}
       profile=a.record;
-      const [l,au,bd,rq]=await Promise.all([
-        pb.collection('listings').getFullList({sort:'-t'}),
-        pb.collection('auctions').getFullList({sort:'-startAt'}),
-        pb.collection('bids').getFullList({sort:'-amount'}),
-        pb.collection('accessRequests').getFullList()]);
-      items=l;auctions=au;bids=bd;myReqs=rq;loaded=true;header();
-      const ae=document.activeElement;
-      if(!(ae&&ae.tagName==='INPUT'&&$('list').contains(ae)))render();
+      const specs=[['listings',{sort:'-t'}],['auctions',{sort:'-startAt'}],['bids',{sort:'-amount'}],['accessRequests',{}]];
+      const [l,au,bd,rq]=await withTimeout(Promise.allSettled(specs.map(x=>pb.collection(x[0]).getFullList(x[1]))),20000);
+      if(l.status==='fulfilled'){items=l.value;saveCache();lastOk=Date.now();netErr=''}else netErr=errInfo(l.reason);
+      if(au.status==='fulfilled')auctions=au.value;
+      if(bd.status==='fulfilled')bids=bd.value;
+      if(rq.status==='fulfilled')myReqs=rq.value;
+      loaded=true;header();netbar();safeRender();
     }else if(role()==='_superusers'){await loadAdmin();loaded=true;renderAdmin()}
   }catch(e){
-    if(e.status===401||e.status===403){forceOut('نشست شما تمام شد؛ دوباره وارد شو.')}
-    else if(!loaded){loaded=true;render()}
-  }
+    if(role()==='users'){netErr=errInfo(e);loaded=true;netbar();safeRender()}
+    else if(e.status===401||e.status===403){forceOut('نشست شما تمام شد؛ دوباره وارد شو.')}
+    else if(!loaded){loaded=true}
+  }finally{tickBusy=0}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timer)tick()});
 
@@ -271,13 +321,16 @@ function card(it,adm,extra){
   c.appendChild(h('div','ttl',it.title||''));
   if(it.loc)c.appendChild(h('div','loc','📍 '+it.loc));
   const tg=h('div','tags');
+  if(it.kind==='land')tg.appendChild(h('span','tag','🏞 زمین'));
+  if(it.phase)tg.appendChild(h('span','tag',phLabel(it.phase)));
+  if(it.unit)tg.appendChild(h('span','tag',unitLabel(it.phase,it.kind)+': '+it.unit));
   if(it.area>0)tg.appendChild(h('span','tag',fa.format(it.area)+' متر'));
   if(it.rooms>0)tg.appendChild(h('span','tag',fa.format(it.rooms)+' خوابه'));
   if(tg.children.length)c.appendChild(tg);
   if(it.note)c.appendChild(h('div','note',it.note));
   const ag=h('div','agent'),ar=h('div','row'),bx=h('div','row');
   bx.style.gap='8px';bx.style.flexWrap='wrap';
-  ar.appendChild(h('span',null,(it.source==='owner'?'':'مشاور: ')+(it.agent||'نامشخص')));
+  if(it.hideAgent)ar.style.justifyContent='flex-end';else ar.appendChild(h('span',null,(it.source==='owner'?'':'مشاور: ')+(it.agent||'نامشخص')));
   (extra||[]).forEach(b=>bx.appendChild(b));
   if(adm||(me()&&it.owner===me())){
     const d=h('button','btn ghost','حذف');
@@ -301,34 +354,38 @@ function renderChips(){
 function render(){
   if(!profile)return;
   const L=$('list');L.textContent='';
-  ['mine','all','vip'].forEach(k=>$('a-'+k).classList.toggle('on',agentTab===k));
+  ['mine','all','land','vip'].forEach(k=>$('a-'+k).classList.toggle('on',agentTab===k));
   const exp=!memberInfo(profile).ok;
   $('bar').hidden=agentTab==='vip'||exp;$('add').hidden=agentTab==='vip'||exp;
-  if(!loaded){L.appendChild(h('div','empty','در حال بارگذاری…'));return}
+  if(!loaded||(netErr&&!lastOk&&!items.length)){L.appendChild(h('div','empty',netErr?'اتصال برقرار نشد؛ دوباره تلاش می‌کنم…':'در حال بارگذاری…'));return}
   if(exp){renderExpired(L);return}
   if(agentTab==='vip'){renderVip(L);return}
   const q=qs.trim().toLowerCase();
-  const base=agentTab==='mine'?items.filter(i=>i.owner===me()):items;
-  const res=base.filter(i=>(flt==='all'||i.type===flt)&&(!q||[i.title,i.loc,i.agent,i.note].join(' ').toLowerCase().includes(q)));
+  const base=agentTab==='mine'?items.filter(i=>i.owner===me()):agentTab==='land'?items.filter(i=>i.kind==='land'):items.filter(i=>i.kind!=='land');
+  const res=base.filter(i=>(flt==='all'||i.type===flt)&&(!pf||i.phase===pf)&&(!q||[i.title,i.loc,i.agent,i.note,i.unit,phLabel(i.phase)].join(' ').toLowerCase().includes(q)));
   if(!res.length){L.appendChild(h('div','empty',base.length?'فایلی با این فیلتر پیدا نشد.':(agentTab==='mine'?'هنوز فایلی ثبت نکرده‌ای.\nبا دکمه‌ی «فایل جدید» اولین فایلت را بگذار.':'هنوز فایلی ثبت نشده.')));return}
   res.forEach(i=>L.appendChild(card(i,false)));
 }
 $('a-mine').onclick=()=>{agentTab='mine';render()};
 $('a-all').onclick=()=>{agentTab='all';render()};
+$('a-land').onclick=()=>{agentTab='land';render()};
 $('a-vip').onclick=()=>{agentTab='vip';render()};
 $('q').oninput=e=>{qs=e.target.value;render()};
-$('add').onclick=()=>{$('msg').textContent='';$('sheet').classList.add('open')};
+$('add').onclick=()=>{$('msg').textContent='';$('f-kind').value=agentTab==='land'?'land':'building';syncForm('f');$('sheet').classList.add('open')};
 $('cancel').onclick=()=>$('sheet').classList.remove('open');
 $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('open')};
 $('save').onclick=async()=>{
   const title=$('f-title').value.trim();
   if(!title){$('msg').textContent='عنوان فایل را بنویس.';return}
+  if(!$('f-phase').value){$('msg').textContent='فاز را انتخاب کن.';return}
+  const land=$('f-kind').value==='land';
   $('save').disabled=true;
   try{
-    await pb.collection('listings').create({title,type:$('f-type').value,price:num($('f-price').value),area:num($('f-area').value),rooms:num($('f-rooms').value),
+    const rec=await pb.collection('listings').create({title,kind:$('f-kind').value,phase:+$('f-phase').value,unit:$('f-unit').value.trim(),type:$('f-type').value,price:num($('f-price').value),area:num($('f-area').value),rooms:land?0:num($('f-rooms').value),
       loc:$('f-loc').value.trim(),note:$('f-note').value.trim(),agent:profile.name,phone:profile.phone,owner:me(),t:Date.now()});
-    ['f-title','f-price','f-area','f-rooms','f-loc','f-note'].forEach(k=>$(k).value='');
-    $('sheet').classList.remove('open');agentTab='mine';await tick();
+    items=[rec].concat(items.filter(x=>x.id!==rec.id));saveCache();
+    ['f-title','f-unit','f-price','f-area','f-rooms','f-loc','f-note'].forEach(k=>$(k).value='');$('f-phase').value='';
+    $('sheet').classList.remove('open');agentTab=land?'land':'mine';await tick();
   }catch(e){$('msg').textContent=errMsg(e)}
   $('save').disabled=false;
 };
@@ -354,7 +411,8 @@ function renderVip(L){
   auctions.forEach(a=>L.appendChild(auctionCard(a)));
 }
 function auctionCard(a){
-  const c=card(a,false);
+  const own=a.source==='owner'||!a.agent||/^مالک/.test(a.agent);
+  const c=card(Object.assign({},a,{phone:'',agent:own?'':a.agent,hideAgent:own}),false);
   const top=bids.filter(b=>b.auction===a.id).sort((x,y)=>y.amount-x.amount),hi=top[0];
   const st=h('div'),open=pdate(a.openAt);
   if(a.status==='sold')st.appendChild(h('span','pill warn','فروخته شد'));
@@ -394,12 +452,12 @@ $('auth-back').onclick=()=>show('home');
 function enterAgent(){
   const r=pb.authStore.record;
   if(r.blocked){pb.authStore.clear();throw 'دسترسی شما توسط مدیر مسدود شده است.'}
-  profile=r;show('app');agentTab='mine';loaded=false;header();render();startPoll();
+  profile=r;show('app');agentTab='mine';lastOk=0;netErr='';loaded=loadCache();header();netbar();render();startPoll();
 }
 $('b-agent').onclick=async()=>{
   $('hmsg').textContent='';
   if(role()==='users'){
-    try{await pb.collection('users').authRefresh();enterAgent();return}
+    try{await pb.collection('users').authRefresh();askLock(enterAgent);return}
     catch(e){if(typeof e==='string'){$('hmsg').textContent=e;return}if(e.status===0){$('hmsg').textContent=errMsg(e);return}pb.authStore.clear()}
   }
   show('auth');tab(false);
@@ -435,11 +493,12 @@ $('o-save').onclick=async()=>{
   const name=$('o-name').value.trim(),phone=en($('o-phone').value),title=$('o-title').value.trim();
   if(!name){m.textContent='نام را بنویس.';return}
   if(!validPhone(phone)){m.textContent='شماره تماس معتبر نیست.';return}
-  if(!title){m.textContent='عنوان ملک را بنویس.';return}
+  if(!title){m.textContent='عنوان را بنویس.';return}
+  if(!$('o-phase').value){m.textContent='فاز را انتخاب کن.';return}
   $('o-save').disabled=true;
   try{
-    await pb.collection('ownerFiles').create({name,phone,title,type:$('o-type').value,price:num($('o-price').value),area:num($('o-area').value),rooms:num($('o-rooms').value),loc:$('o-loc').value.trim(),note:$('o-note').value.trim(),t:Date.now()});
-    ['o-title','o-price','o-area','o-rooms','o-loc','o-note'].forEach(k=>$(k).value='');
+    await pb.collection('ownerFiles').create({name,phone,title,kind:$('o-kind').value,phase:+$('o-phase').value,unit:$('o-unit').value.trim(),type:$('o-type').value,price:num($('o-price').value),area:num($('o-area').value),rooms:$('o-kind').value==='land'?0:num($('o-rooms').value),loc:$('o-loc').value.trim(),note:$('o-note').value.trim(),t:Date.now()});
+    ['o-title','o-unit','o-price','o-area','o-rooms','o-loc','o-note'].forEach(k=>$(k).value='');$('o-phase').value='';
     m.className='ok';m.textContent='✓ فایل شما ثبت شد. منتظر تماس مشاوران باشید.';
   }catch(e){m.textContent=errMsg(e)}
   $('o-save').disabled=false;
@@ -448,7 +507,7 @@ $('o-save').onclick=async()=>{
 /* ---------- admin (superuser) ---------- */
 $('b-admin').onclick=()=>{
   $('hmsg').textContent='';
-  if(role()==='_superusers'){show('admin');adminTab='codes';startPoll();return}
+  if(role()==='_superusers'){askLock(()=>{show('admin');adminTab='codes';startPoll()});return}
   $('mmsg').textContent='';show('alogin');
 };
 $('alogin-back').onclick=()=>show('home');
@@ -461,18 +520,20 @@ $('m-go').onclick=async()=>{
   $('m-go').disabled=false;
 };
 $('adm-out').onclick=()=>forceOut('');
-['codes','agents','files','owners','auct'].forEach(k=>$('at-'+k).onclick=()=>{adminTab=k;renderAdmin()});
+['codes','agents','files','owners','buyers','auct'].forEach(k=>$('at-'+k).onclick=()=>{adminTab=k;renderAdmin()});
 async function loadAdmin(){
   await syncTime();
-  const [c,a,o,l,au,bd,rq]=await Promise.all([
+  const [c,a,o,l,au,bd,rq,by,ap]=await Promise.all([
     pb.collection('codes').getFullList({sort:'-t'}),
     pb.collection('users').getFullList({sort:'-created'}),
     pb.collection('ownerFiles').getFullList({sort:'-t'}),
     pb.collection('listings').getFullList({sort:'-t'}),
     pb.collection('auctions').getFullList({sort:'-startAt'}),
     pb.collection('bids').getFullList({sort:'-amount'}),
-    pb.collection('accessRequests').getFullList()]);
-  codesList=c;agentsList=a;ownerList=o;items=l;auctions=au;bids=bd;reqList=rq;
+    pb.collection('accessRequests').getFullList(),
+    pb.collection('buyers').getFullList({sort:'-t'}),
+    pb.collection('auctionPrivate').getFullList()]);
+  privMap={};ap.forEach(x=>{privMap[x.auction]=x});buyersList=by;codesList=c;agentsList=a;ownerList=o;items=l;auctions=au;bids=bd;reqList=rq;
 }
 function row(title,mono,sub,btns){
   const r=h('div','crow'),l=h('div');
@@ -483,8 +544,9 @@ function act(fn,okMsg){return async()=>{try{await fn();if(okMsg)toast(okMsg);awa
 function renderAdmin(){
   if($('admin').hidden)return;
   const B=$('a-body');B.textContent='';
-  ['codes','agents','files','owners','auct'].forEach(k=>$('at-'+k).classList.toggle('on',adminTab===k));
+  ['codes','agents','files','owners','buyers','auct'].forEach(k=>$('at-'+k).classList.toggle('on',adminTab===k));
   $('at-owners').textContent='مالکان'+(ownerList.length?' ('+fa.format(ownerList.length)+')':'');
+  $('at-buyers').textContent='خریداران'+(buyersList.length?' ('+fa.format(buyersList.length)+')':'');
   $('at-agents').textContent='مشاوران'+(reqList.length?' ('+fa.format(reqList.length)+')':'');
   $('codeform').hidden=adminTab!=='codes';
   if(adminTab==='codes'){
@@ -508,7 +570,7 @@ function renderAdmin(){
     ownerList.forEach(o=>{
       const p=h('button','btn sec','انتشار');
       p.onclick=act(async()=>{
-        await pb.collection('listings').create({title:o.title,type:o.type,price:o.price,area:o.area,rooms:o.rooms,loc:o.loc,note:o.note,agent:'مالک: '+o.name,phone:o.phone,source:'owner',t:Date.now()});
+        await pb.collection('listings').create({title:o.title,type:o.type,price:o.price,area:o.area,rooms:o.rooms,loc:o.loc,note:o.note,kind:o.kind||'building',phase:o.phase||0,unit:o.unit||'',agent:'مالک: '+o.name,phone:o.phone,source:'owner',t:Date.now()});
         await pb.collection('ownerFiles').delete(o.id);
       },'در فایل‌های مشترک منتشر شد.');
       const d=h('button','btn ghost','حذف');sure(d,'حذف',act(()=>pb.collection('ownerFiles').delete(o.id)));
@@ -516,7 +578,7 @@ function renderAdmin(){
       g.appendChild(card(Object.assign({},o,{agent:'مالک: '+o.name,source:'owner'}),false,[p,v,d]));
     });
     B.appendChild(g);
-  }else{renderAuctAdmin(B)}
+  }else if(adminTab==='buyers'){renderBuyers(B)}else{renderAuctAdmin(B)}
 }
 function agentCard(a){
   const c=h('div','card'),r=h('div','row'),m=memberInfo(a);
@@ -554,14 +616,15 @@ function renderAuctAdmin(B){
     if(a.status==='open'){const s=h('button','btn sec','فروخته شد');s.onclick=act(()=>pb.collection('auctions').update(a.id,{status:'sold'}),'ثبت شد.');ex.push(s)}
     if(a.status!=='sold'){const cl=h('button','btn sec',a.status==='closed'?'بازگشایی':'بستن');cl.onclick=act(()=>pb.collection('auctions').update(a.id,{status:a.status==='closed'?'open':'closed'}));ex.push(cl)}
     const dl=h('button','btn ghost','حذف');sure(dl,'حذف',act(()=>pb.collection('auctions').delete(a.id)));ex.push(dl);
-    const c=card(a,false,ex),info=h('div','bidbox');
+    const pv=privMap[a.id]||{},c=card(Object.assign({},a,{phone:pv.phone||'',agent:pv.contact||a.agent||'',source:/^مالک/.test(pv.contact||'')?'owner':''}),false,ex),info=h('div','bidbox');
+    info.appendChild(h('div',null,'🔒 تماس (فقط مدیر): '+(pv.phone||'—')+(pv.contact?' · '+pv.contact:'')));
     info.appendChild(h('div',null,'وضعیت: '+phase+' · شروع: '+dts(st)));
     info.appendChild(h('div',null,'نقره‌ای: '+dts(pdate(a.silverAt))+' · همه: '+dts(op)));
     if(a.status==='sold'&&a.winner)info.appendChild(h('div',null,'برنده: '+a.winner+(a.finalPrice?' · '+money(a.finalPrice):'')));
     info.appendChild(h('div',null,'پیشنهادها: '+fa.format(tb.length)));
     tb.slice(0,5).forEach(b=>{
       const r=h('div','crow');r.style.padding='6px 0';
-      r.appendChild(h('span',null,b.name+' — '+money(b.amount)));
+      const bu=agentsList.find(x=>x.id===b.user);r.appendChild(h('span',null,b.name+' — '+money(b.amount)+(bu&&bu.phone?' · '+bu.phone:'')));
       if(a.status!=='sold'){const w=h('button','btn sec','انتخاب برنده');w.onclick=act(()=>pb.collection('auctions').update(a.id,{status:'sold',winner:b.name,finalPrice:b.amount}),'برنده ثبت شد.');r.appendChild(w)}
       info.appendChild(r);
     });
@@ -577,15 +640,17 @@ function openAuct(src){
 $('as-now').onclick=()=>$('as-start').value=localDT(now());
 $('as-cancel').onclick=()=>$('asheet').classList.remove('open');
 $('as-save').onclick=async()=>{
-  const r=asrc.rec,own=asrc.kind==='owner',m=$('as-msg');
+  const r=asrc.rec,own=asrc.kind==='owner',ownerish=own||r.source==='owner'||/^مالک/.test(r.agent||''),m=$('as-msg');
   const start=$('as-start').value?new Date($('as-start').value).getTime():now();
   const vip=parseFloat(en($('as-vip').value)),sil=Math.min(parseFloat(en($('as-silver').value)),vip);
   if(isNaN(vip)||isNaN(sil)||vip<0||sil<0){m.textContent='ساعت‌ها را درست وارد کن.';return}
   $('as-save').disabled=true;m.textContent='';
   try{
-    await pb.collection('auctions').create({title:r.title,type:r.type,price:num($('as-price').value),area:r.area||0,rooms:r.rooms||0,loc:r.loc||'',note:r.note||'',
-      agent:own?'مالک: '+r.name:(r.agent||''),phone:r.phone||'',source:own?'owner':(r.source||''),
+    const rec=await pb.collection('auctions').create({title:hidePhones(r.title),kind:r.kind||'building',phase:r.phase||0,unit:hidePhones(r.unit),type:r.type,price:num($('as-price').value),area:r.area||0,rooms:r.rooms||0,loc:hidePhones(r.loc),note:hidePhones(r.note),
+      agent:ownerish?'':(r.agent||''),source:ownerish?'owner':(r.source||''),
       startAt:toPb(start),silverAt:toPb(start+sil*36e5),openAt:toPb(start+vip*36e5),status:'open',t:Date.now()});
+    try{await pb.collection('auctionPrivate').create({auction:rec.id,phone:r.phone||'',contact:own?'مالک: '+r.name:(r.agent||'')})}
+    catch(e){await pb.collection('auctions').delete(rec.id);throw e}
     await pb.collection(own?'ownerFiles':'listings').delete(r.id);
     $('asheet').classList.remove('open');toast('به فایل‌های ویژه منتقل شد.');adminTab='auct';await tick();
   }catch(e){m.textContent='ثبت نشد. دوباره تلاش کن.'}
@@ -601,12 +666,125 @@ $('c-new').onclick=async()=>{
   }
 };
 
+/* ---------- فاز، زمین، خریدار، قفل اثر انگشت ---------- */
+function fillPhases(sel){
+  sel.textContent='';const o0=h('option',null,'انتخاب فاز');o0.value='';sel.appendChild(o0);
+  PHASES.forEach(p=>{const o=h('option',null,phLabel(p));o.value=p;sel.appendChild(o)});
+  const ox=h('option',null,'سایر');ox.value=99;sel.appendChild(ox);
+}
+function syncForm(x){
+  const land=$(x+'-kind').value==='land';
+  $(x+'-unit-l').textContent=unitLabel(+$(x+'-phase').value,$(x+'-kind').value);
+  $(x+'-rooms').parentElement.hidden=land;
+}
+function renderPChips(){
+  const c=$('pchips');c.textContent='';
+  [0].concat(PHASES,[99]).forEach(p=>{
+    const b=h('button','chip'+(pf===p?' on':''),p?phLabel(p):'همه‌ی فازها');
+    b.onclick=()=>{pf=p;renderPChips();render()};c.appendChild(b);
+  });
+}
+function renderYChips(){
+  const c=$('y-phases');c.textContent='';
+  PHASES.concat([99]).forEach(p=>{
+    const b=h('button','chip'+(ySel.has(p)?' on':''),phLabel(p));
+    b.onclick=()=>{ySel.has(p)?ySel.delete(p):ySel.add(p);renderYChips()};c.appendChild(b);
+  });
+}
+function initPhaseForms(){
+  ['o','f'].forEach(x=>{fillPhases($(x+'-phase'));$(x+'-phase').onchange=$(x+'-kind').onchange=()=>syncForm(x);syncForm(x)});
+  renderYChips();
+}
+$('b-buyer').onclick=()=>{$('ymsg').textContent='';$('ymsg').className='err';show('buyer')};
+$('buyer-back').onclick=()=>show('home');
+$('y-save').onclick=async()=>{
+  const m=$('ymsg');m.className='err';
+  const name=$('y-name').value.trim(),phone=en($('y-phone').value);
+  if(!name){m.textContent='نام را بنویس.';return}
+  if(!validPhone(phone)){m.textContent='شماره تماس معتبر نیست.';return}
+  if(!ySel.size){m.textContent='حداقل یک فاز را انتخاب کن.';return}
+  $('y-save').disabled=true;
+  try{
+    await pb.collection('buyers').create({name,phone,budget:num($('y-budget').value),phases:[...ySel].sort((a,b)=>a-b).join(','),kind:$('y-kind').value,note:$('y-note').value.trim(),t:Date.now()});
+    ['y-name','y-phone','y-budget','y-note'].forEach(k=>$(k).value='');ySel.clear();renderYChips();
+    m.className='ok';m.textContent='✓ درخواست شما ثبت شد. مشاور با شما تماس می‌گیرد.';
+  }catch(e){m.textContent=errMsg(e)}
+  $('y-save').disabled=false;
+};
+function renderBuyers(B){
+  if(!buyersList.length){B.appendChild(h('div','empty','درخواستی از خریداران نرسیده است.'));return}
+  const g=h('div','list');g.style.padding='0';
+  buyersList.forEach(b=>{
+    const c=h('div','card'),r=h('div','row');
+    r.appendChild(h('div','ttl',b.name));r.appendChild(h('span','price',b.budget?money(b.budget):'بودجه نامشخص'));c.appendChild(r);
+    const tg=h('div','tags');
+    String(b.phases||'').split(',').filter(Boolean).forEach(p=>tg.appendChild(h('span','tag',phLabel(+p))));
+    tg.appendChild(h('span','tag',b.kind==='land'?'🏞 زمین':b.kind==='building'?'ملک':'ملک یا زمین'));c.appendChild(tg);
+    if(b.note)c.appendChild(h('div','note',b.note));
+    const bx=h('div','row');bx.style.cssText='gap:8px;margin-top:12px;justify-content:flex-end';
+    const d=h('button','btn ghost','حذف');sure(d,'حذف',act(()=>pb.collection('buyers').delete(b.id)));bx.appendChild(d);
+    const ph=en(b.phone);if(validPhone(ph)){const a=h('a','btn','📞 تماس');a.href='tel:'+ph;bx.appendChild(a)}
+    c.appendChild(bx);g.appendChild(c);
+  });
+  B.appendChild(g);
+}
+/*BIO-START*/
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const isNative=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+async function biometric(){
+  if(isNative()){ /* اندروید (اپ نصبی) */
+    const NB=window.Capacitor.Plugins&&window.Capacitor.Plugins.NativeBiometric;
+    if(!NB)return{ok:false,msg:'قفل اثر انگشت روی این نسخه فعال نیست. اپ را به‌روز کنید.'};
+    try{
+      const a=await NB.isAvailable({useFallback:true});
+      if(!a||!a.isAvailable)return{ok:false,msg:'روی گوشی‌تان اثر انگشت یا قفل صفحه را فعال کنید.'};
+      await NB.verifyIdentity({reason:'ورود به فایل‌یار',title:'قفل فایل‌یار',subtitle:'اثر انگشت یا قفل گوشی',useFallback:true,maxAttempts:5});
+      return{ok:true};
+    }catch(e){return{ok:false,msg:'تأیید نشد؛ دوباره تلاش کن.'}}
+  }
+  /* آیفون و مرورگر: Face ID / Touch ID با WebAuthn (فقط روی https) */
+  if(!window.PublicKeyCredential||!window.isSecureContext)return{ok:true};
+  try{
+    if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return{ok:true};
+    const chal=crypto.getRandomValues(new Uint8Array(32)),key='fy_cred_'+(me()||''),id=localStorage.getItem(key);
+    if(!id){
+      const c=await navigator.credentials.create({publicKey:{challenge:chal,rp:{name:'فایل‌یار'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:String(me()||'user'),displayName:(profile&&profile.name)||'کاربر'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+      localStorage.setItem(key,b64(c.rawId));
+    }else{
+      await navigator.credentials.get({publicKey:{challenge:chal,allowCredentials:[{type:'public-key',id:unb64(id),transports:['internal']}],userVerification:'required',timeout:60000}});
+    }
+    return{ok:true};
+  }catch(e){return{ok:false,msg:'تأیید نشد؛ دوباره تلاش کن.'}}
+}
+/*BIO-END*/
+async function runLock(){
+  const b=$('lock-go');b.disabled=true;b.textContent='در حال بررسی…';$('lock-msg').textContent='';
+  const r=await biometric();b.disabled=false;b.textContent=isNative()?'☝️ تأیید با اثر انگشت':'☝️ تأیید با اثر انگشت / Face ID';
+  if(!r.ok){$('lock-msg').textContent=r.msg||'تأیید نشد.';return}
+  try{lockCb()}catch(e){forceOut(typeof e==='string'?e:'')}
+}
+function askLock(cb){
+  lockCb=cb;$('lock-sub').textContent='برای ورود، اثر انگشت را روی حسگر بگذارید';show('lock');
+  /* روی آیفون باید کاربر خودش دکمه را لمس کند؛ جاهای دیگر خودکار */
+  if(isNative()||!(window.PublicKeyCredential&&window.isSecureContext))runLock();
+}
+$('lock-go').onclick=runLock;
+$('lock-out').onclick=()=>forceOut('');
+$('refbtn').onclick=()=>{toast('در حال به‌روزرسانی…');tick(true)};
+$('lockbtn').onclick=$('adm-lock').onclick=()=>{stopPoll();show('home')};
+
 /* ---------- boot ---------- */
-renderChips();
+renderChips();renderPChips();initPhaseForms();
 (async()=>{
-  if(!window.PB_URL||/YOUR/.test(window.PB_URL)){await splashDone;show('home');$('hmsg').textContent='آدرس سرور در فایل config.js تنظیم نشده است.';return}
+  const cands=window.PB_URLS||(window.PB_URL?[window.PB_URL]:[]);
+  if(!cands.length||/YOUR/.test(cands[0])){await splashDone;show('home');$('hmsg').textContent='آدرس سرور در فایل config.js تنظیم نشده است.';return}
+  let url=null;
+  /*PROBE*/
+  for(const u of cands){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);const r=await fetch(u+'/api/health',{signal:c.signal});clearTimeout(t);if(r.ok){url=u;break}}catch(e){}}
+  /*ENDPROBE*/
+  const ok=!!url;window.PB_URL=url||cands[0];
   pb=new PocketBase(window.PB_URL);pb.autoCancellation(false);
-  let ok=true;try{await pb.health.check()}catch(e){ok=false}
   if(ok)await syncTime();
   await splashDone;show('home');
   if(!ok)$('hmsg').textContent='اتصال به سرور برقرار نیست. اینترنت و آدرس سرور را بررسی کنید.';
